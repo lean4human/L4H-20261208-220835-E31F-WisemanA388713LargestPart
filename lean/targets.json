@@ -24,6 +24,30 @@
           "value": "该猜想把排序后部件的逐项下界与嵌套区间的互异代表选择联系起来，并对每个固定最大部件分别计数。"
         }
       },
+      "review": {
+        "boundary_cases": "For k = 0 both counts are zero, including n = 0 as in the published triangle. For k > 0 the filters exclude the empty multiset.",
+        "correspondence": {
+          "conclusion": "The two cardinalities agree at every triangular index.",
+          "correspondence": "The two filters implement the Name and conjunction in the conjecture. The one-based index is expressed by increasing the Fin index by one. The ordering on the choosable side is immaterial by permutation of part occurrences.",
+          "definitions": "Mathlib partitions are multisets of positive parts summing to n. Ascending sort realizes the reversed partition. Distinct representatives are an injective choice of positive integers bounded by the corresponding parts.",
+          "hypotheses": "Both sides use the same n and largest part k in the triangular range. Each count in the zero column is zero.",
+          "reviewer": "site-review-XczTRUAEqx2cTaul7NAt3vGnNmCG3ngX507xGoesdrk",
+          "scope": "This is the positive predicate count refined by largest part. A388712 fixes the number of parts and counts the complementary predicates. A387118 counts the complements with no refinement. A388711 fixes the number of parts and counts the positive predicates.",
+          "source_statement": "OEIS A388713 approved revision #10, Name and Comments. The Comment says ‘Conjecture: Also the number of integer partitions of n with maximum k and choosable initial intervals.’"
+        },
+        "dependencies": "OEIS A388713 revisions #2 and #10 give the conjecture and triangle. A388711 defines choosability. Mathlib supplies finite Nat.Partition and multiset operations. TrureTuring provides the pointwise equivalence and count equality.",
+        "domains": "n and k are natural numbers with k ≤ n. The filters range over Mathlib’s Nat.Partition n and use the maximum part.",
+        "evidence": {
+          "audit_sha256": "7fcbf7de7ce6291d47b1e2b72a59fecc1da20fd9c14321c1faf54a68052d0b6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4f6fac1deed0c4688932b0b6aca429b607b99d3f4166f6a9fc758cdf926efee8"
+        },
+        "nonvacuity": "The partition (1) contributes to both counts at (1,1), and (1,1) is excluded from both counts at (2,1).",
+        "preparer": "site-publication-425ee8d9f47d848d3e715ca766c7e71ae0774490",
+        "reviewer": "site-review-XczTRUAEqx2cTaul7NAt3vGnNmCG3ngX507xGoesdrk",
+        "source_sha256": "90b6daf4eadb938c0c690169eb19779fb7f76d610766dfefef78f708600d1bc4",
+        "target_digest": "be51bcc7d489ffeb60fae5e00a336aa26027d9dfebb943023d626f0e55736a52"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "425ee8d9f47d848d3e715ca766c7e71ae0774490",
         "sha256": "90b6daf4eadb938c0c690169eb19779fb7f76d610766dfefef78f708600d1bc4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be51bcc7d489ffeb60fae5e00a336aa26027d9dfebb943023d626f0e55736a52"
     }
   }
