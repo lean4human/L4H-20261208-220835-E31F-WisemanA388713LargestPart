@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220835-E31F-WisemanA388713LargestPart",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n,k$ with $0\\le k\\le n$, let $T(n,k)$ count the superdiagonal reversed partitions of $n$ with largest part $k$, and let $C(n,k)$ count the partitions of $n$ with largest part $k$ whose initial intervals are choosable. Does the following equality hold?\n\n$$T(n,k)=C(n,k).$$",
+          "title": "Gus Wiseman’s OEIS A388713 conjecture on partitions by largest part",
+          "value": "The conjecture relates the diagonal condition on sorted parts to choosing distinct representatives from nested intervals, at each fixed largest part."
+        },
+        "zh": {
+          "statement": "对任意满足 $0\\le k\\le n$ 的整数 $n,k$，记 $T(n,k)$ 为 $n$ 的最大部件为 $k$ 的超对角反向分拆数，记 $C(n,k)$ 为 $n$ 的最大部件为 $k$ 且初始区间可选的分拆数。下列等式是否总成立？\n\n$$T(n,k)=C(n,k).$$",
+          "title": "Gus Wiseman 的 OEIS A388713 猜想（按最大部件计数的整数分拆）",
+          "value": "该猜想把排序后部件的逐项下界与嵌套区间的互异代表选择联系起来，并对每个固定最大部件分别计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A388713, Name and Comments, “Conjecture: Also the number of integer partitions of n with maximum k and choosable initial intervals.” Gus Wiseman added the conjecture in revision #2 (22 September 2025). It appears in the approved revision #10 (23 September 2025).",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman posed the conjecture in OEIS A388713. TrureTuring’s WisemanA388713.result proves the count equality by identifying the two partition filters at positive largest parts. The Lean4Human statement takes the empty partition to have no largest part, matching the OEIS first row.",
+        "revision": "425ee8d9f47d848d3e715ca766c7e71ae0774490",
+        "sha256": "90b6daf4eadb938c0c690169eb19779fb7f76d610766dfefef78f708600d1bc4"
+      },
+      "state": "preparing",
+      "target_digest": "be51bcc7d489ffeb60fae5e00a336aa26027d9dfebb943023d626f0e55736a52"
+    }
+  }
 }
