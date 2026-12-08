@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n,k$ with $0\\le k\\le n$",
+      "id": "triangle-domain",
+      "lean_fragment": "∀ n k : ℕ, k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An integer partition consists of positive parts.",
+      "id": "partition-maximum",
+      "lean_fragment": "fun p => p.parts.sup = k ∧ Superdiagonal (p.parts.sort (· ≤ ·))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This list is superdiagonal if $y_i\\ge i$ for every $1\\le i\\le m$.",
+      "id": "weak-superdiagonal",
+      "lean_fragment": "∀ i : Fin parts.length, (i : ℕ) + 1 ≤ parts.get i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise distinct integers $z_1,\\ldots,z_m$",
+      "id": "initial-interval-representatives",
+      "lean_fragment": "∃ f : Fin parts.length → ℕ, Function.Injective f ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$T(0,0)=C(0,0)=0$",
+      "id": "zero-column",
+      "lean_fragment": "if k = 0 then 0 else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$T(n,k)=C(n,k).$$",
+      "id": "count-equality",
+      "lean_fragment": "WisemanA388713.superdiagonalCount n k = WisemanA388713.choosableCount n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-425ee8d9f47d848d3e715ca766c7e71ae0774490",
+  "reading": {
+    "en": {
+      "contribution": "The target records the equality of the two partition counts at each fixed largest part in the OEIS triangle.",
+      "credit": "Gus Wiseman added the conjecture to the Comments of OEIS A388713 in revision #2 on 22 September 2025. Michael De Vlieger approved revision #10 on 23 September 2025 with the conjecture retained. TrureTuring’s WisemanA388713.result supplies the equality for the positive columns of the frozen target.",
+      "motivation": "Gus Wiseman’s conjecture relates a condition on sorted parts to distinct representatives of nested initial intervals.",
+      "statement": "For every pair of integers $n,k$ with $0\\le k\\le n$, let $T(n,k)$ count the superdiagonal reversed partitions of $n$ with largest part $k$, and let $C(n,k)$ count the partitions of $n$ with largest part $k$ whose initial intervals are choosable. Does the following equality hold?\n\n$$T(n,k)=C(n,k).$$",
+      "title": "Gus Wiseman’s OEIS A388713 conjecture on partitions by largest part"
+    },
+    "zh": {
+      "contribution": "目标逐个比较 OEIS 三角表中给定最大部件的两种分拆计数。",
+      "credit": "Gus Wiseman 于 2025 年 9 月 22 日将猜想写入 OEIS A388713 第 2 版的评论。Michael De Vlieger 于 9 月 23 日批准保留该猜想的第 10 版。TrureTuring 的 WisemanA388713.result 给出冻结目标所有正列的等式。",
+      "motivation": "Gus Wiseman 的猜想把排序后部件的逐项下界与嵌套初始区间的互异代表选择联系起来。",
+      "statement": "对任意满足 $0\\le k\\le n$ 的整数 $n,k$，记 $T(n,k)$ 为 $n$ 的最大部件为 $k$ 的超对角反向分拆数，记 $C(n,k)$ 为 $n$ 的最大部件为 $k$ 且初始区间可选的分拆数。下列等式是否总成立？\n\n$$T(n,k)=C(n,k).$$",
+      "title": "Gus Wiseman 的 OEIS A388713 猜想（按最大部件计数的整数分拆）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-220835-E31F-WisemanA388713LargestPart",
+  "review_scope": {
+    "boundary_cases": "For k = 0 both counts are zero, including n = 0 as in the published triangle. For k > 0 the filters exclude the empty multiset.",
+    "correspondence": {
+      "conclusion": "The two cardinalities agree at every triangular index.",
+      "correspondence": "The two filters implement the Name and conjunction in the conjecture. The one-based index is expressed by increasing the Fin index by one. The ordering on the choosable side is immaterial by permutation of part occurrences.",
+      "definitions": "Mathlib partitions are multisets of positive parts summing to n. Ascending sort realizes the reversed partition. Distinct representatives are an injective choice of positive integers bounded by the corresponding parts.",
+      "hypotheses": "Both sides use the same n and largest part k in the triangular range. Each count in the zero column is zero.",
+      "reviewer": "site-review-XczTRUAEqx2cTaul7NAt3vGnNmCG3ngX507xGoesdrk",
+      "scope": "This is the positive predicate count refined by largest part. A388712 fixes the number of parts and counts the complementary predicates. A387118 counts the complements with no refinement. A388711 fixes the number of parts and counts the positive predicates.",
+      "source_statement": "OEIS A388713 approved revision #10, Name and Comments. The Comment says ‘Conjecture: Also the number of integer partitions of n with maximum k and choosable initial intervals.’"
+    },
+    "dependencies": "OEIS A388713 revisions #2 and #10 give the conjecture and triangle. A388711 defines choosability. Mathlib supplies finite Nat.Partition and multiset operations. TrureTuring provides the pointwise equivalence and count equality.",
+    "domains": "n and k are natural numbers with k ≤ n. The filters range over Mathlib’s Nat.Partition n and use the maximum part.",
+    "nonvacuity": "The partition (1) contributes to both counts at (1,1), and (1,1) is excluded from both counts at (2,1).",
+    "preparer": "site-publication-425ee8d9f47d848d3e715ca766c7e71ae0774490",
+    "reviewer": "site-review-XczTRUAEqx2cTaul7NAt3vGnNmCG3ngX507xGoesdrk",
+    "source_sha256": "90b6daf4eadb938c0c690169eb19779fb7f76d610766dfefef78f708600d1bc4",
+    "target_digest": "be51bcc7d489ffeb60fae5e00a336aa26027d9dfebb943023d626f0e55736a52"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A388713, Name and Comments, “Conjecture: Also the number of integer partitions of n with maximum k and choosable initial intervals.” Gus Wiseman added the conjecture in revision #2 (22 September 2025). It appears in the approved revision #10 (23 September 2025).",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman posed the conjecture in OEIS A388713. TrureTuring’s WisemanA388713.result proves the count equality by identifying the two partition filters at positive largest parts. The Lean4Human statement takes the empty partition to have no largest part, matching the OEIS first row.",
+    "revision": "425ee8d9f47d848d3e715ca766c7e71ae0774490",
+    "sha256": "90b6daf4eadb938c0c690169eb19779fb7f76d610766dfefef78f708600d1bc4"
+  },
+  "source_digest": "90b6daf4eadb938c0c690169eb19779fb7f76d610766dfefef78f708600d1bc4",
+  "sources": {
+    "README.md": {
+      "sha256": "90b6daf4eadb938c0c690169eb19779fb7f76d610766dfefef78f708600d1bc4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe partition predicates and counting filters are adapted from TrureTuring\n(Apache-2.0), commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29.\nThe column `k = 0` counts no partitions since parts are positive.\n-/\n\n/-- In the increasing list of parts, every part is at least its one-based position. -/\ndef WisemanA388713.Superdiagonal (parts : List ℕ) : Prop :=\n  ∀ i : Fin parts.length, (i : ℕ) + 1 ≤ parts.get i\n\n/-- The initial intervals of the parts have distinct positive representatives. -/\ndef WisemanA388713.ChoosableInitial (parts : List ℕ) : Prop :=\n  ∃ f : Fin parts.length → ℕ, Function.Injective f ∧\n    ∀ i, 1 ≤ f i ∧ f i ≤ parts.get i\n\nopen scoped Classical in\n/-- Superdiagonal reversed partitions of `n` with largest part `k`. -/\nnoncomputable def WisemanA388713.superdiagonalCount (n k : ℕ) : ℕ :=\n  if k = 0 then 0 else\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => p.parts.sup = k ∧ Superdiagonal (p.parts.sort (· ≤ ·)))).card\n\nopen scoped Classical in\n/-- Partitions of `n` with largest part `k` and choosable initial intervals. -/\nnoncomputable def WisemanA388713.choosableCount (n k : ℕ) : ℕ :=\n  if k = 0 then 0 else\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => p.parts.sup = k ∧ ChoosableInitial (p.parts.sort (· ≥ ·)))).card\n\n/-- The equality conjectured in the Comments of OEIS A388713. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, k ≤ n →\n    WisemanA388713.superdiagonalCount n k = WisemanA388713.choosableCount n k\n",
+    "state": "preparing",
+    "target_digest": "be51bcc7d489ffeb60fae5e00a336aa26027d9dfebb943023d626f0e55736a52"
+  },
+  "target_id": "proposition"
+}

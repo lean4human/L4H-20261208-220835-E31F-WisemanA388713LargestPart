@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain contains the first row (0,0) and every zero column entry.",
+      "clause": "triangle-domain",
+      "conclusion": "The equality is required at each cell of the triangle.",
+      "definitions": "Natural n and k with k ≤ n encode precisely the stated integer pairs.",
+      "dependencies": "OEIS A388713 approved revision #10, program and printed triangle.",
+      "hypotheses": "The source program ranges over n from zero and k from zero to n in each row.",
+      "nonvacuity": "The triangle includes (1,1), where the one-part partition (1) contributes.",
+      "quantifiers": "Universal in n and k over the triangular indices 0 ≤ k ≤ n.",
+      "scope_and_credit": "Gus Wiseman’s A388713 uses k for the maximum part. A388711 and A388712 use k for the number of parts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k > 0 an empty multiset cannot satisfy p.parts.sup = k. The zero column has its own definition.",
+      "clause": "partition-maximum",
+      "conclusion": "The two counts are refined by the same largest part.",
+      "definitions": "Nat.Partition n represents a multiset of positive parts summing to n. Multiset.sup is its largest part when nonempty.",
+      "dependencies": "OEIS A388713 Name and program, and Mathlib Nat.Partition.",
+      "hypotheses": "The same condition p.parts.sup = k is present in both positive-column filters.",
+      "nonvacuity": "For n = 3, (1,2) and (3) are counted in different positive columns.",
+      "quantifiers": "Each positive column counts over every partition p of n.",
+      "scope_and_credit": "Gus Wiseman’s Name says ‘with maximum k’ and his conjecture repeats that condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the position is allowed, including for the part 1 at the first position.",
+      "clause": "weak-superdiagonal",
+      "conclusion": "This filter counts exactly the source’s weakly superdiagonal reversed partitions.",
+      "definitions": "Adding one to the Fin index gives the source’s one-based position.",
+      "dependencies": "OEIS A388713 Name, first Comment and program.",
+      "hypotheses": "The first counting filter sorts by ≤, as in Reverse/@IntegerPartitions in the source program.",
+      "nonvacuity": "At (2,1), the partition (1,1) fails at the second occurrence.",
+      "quantifiers": "The inequality applies at each occurrence in the increasing sort of the parts.",
+      "scope_and_credit": "Gus Wiseman’s weak inequality differs from the strict companion entry A388724.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal parts retain separate indices and each requires a distinct representative.",
+      "clause": "initial-interval-representatives",
+      "conclusion": "This filter counts exactly the partitions with choosable initial intervals.",
+      "definitions": "Injectivity gives distinct choices, and the following line imposes 1 ≤ f i ≤ parts.get i.",
+      "dependencies": "OEIS A388713 second Comment and OEIS A388711 first Comment.",
+      "hypotheses": "The comparison uses the same largest part k. A permutation of the list bijects occurrences and transports all choices.",
+      "nonvacuity": "The parts (1,2) admit representatives 1 and 2. The parts (1,1) fail.",
+      "quantifiers": "There is a single choice function indexed by all part occurrences.",
+      "scope_and_credit": "These are the choosable partitions in Gus Wiseman’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the triangle has only k = 0. At n > 0 no partition has maximum zero.",
+      "clause": "zero-column",
+      "conclusion": "Both counts equal zero in the zero column, including (0,0).",
+      "definitions": "The empty partition has no largest part in the manuscript’s convention.",
+      "dependencies": "OEIS A388713 revision #10, printed triangle beginning and maximum-part condition.",
+      "hypotheses": "Nonempty partitions have positive parts, and the first printed entry is zero.",
+      "nonvacuity": "The guard leaves every positive column available.",
+      "quantifiers": "The same zero guard applies to both counts for all n.",
+      "scope_and_credit": "TrureTuring totalizes the empty supremum as zero and counts the empty partition on both sides. The frozen guard implements the OEIS row convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two definitional zero counts settle k = 0. Positive k retains the source’s exact filters.",
+      "clause": "count-equality",
+      "conclusion": "The result is equality of the superdiagonal and choosable counts for the same maximum.",
+      "definitions": "Both sides use finite cardinality of filtered Nat.Partition n in positive columns.",
+      "dependencies": "OEIS A388713 Name and Comments, and the pinned WisemanA388713.result for the proof.",
+      "hypotheses": "Both filters use p.parts.sup = k, and both counts use zero at k = 0.",
+      "nonvacuity": "The example at n = 12 has several partitions in a single column, including (4,4,4) in column 4.",
+      "quantifiers": "The count identity is asserted for every included pair of indices.",
+      "scope_and_credit": "Gus Wiseman proposed the equality. TrureTuring supplied the formal proof used for positive columns. The source’s historical column sums and diagonal questions concern other quantities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f6fac1deed0c4688932b0b6aca429b607b99d3f4166f6a9fc758cdf926efee8",
+  "repository": "lean4human/L4H-20261208-220835-E31F-WisemanA388713LargestPart",
+  "reviewer_operation": "site-review-XczTRUAEqx2cTaul7NAt3vGnNmCG3ngX507xGoesdrk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the A388713 revision history and the fixed revision #10 export at oeis/oeisdata commit 30c383550c8059b1712df8e32827d3b203765933. The Name gives the superdiagonal reversed-partition count by maximum. The Comments conjecture that the same entry counts the partitions with maximum k and choosable initial intervals. The printed triangle and program specify the triangular range and support the zero-column convention. The frozen English manuscript, Chinese publication text and Lean retain the same partition objects, maximum, weak one-based diagonal bound, distinct positive representatives and equality. A388711 defines choosability. The related entries and historical cross-references concern other statistics or predicates. TrureTuring’s fixed result proves the positive columns by equality of the filters, and the frozen definitions supply both zero counts in column zero.",
+  "source_digest": "90b6daf4eadb938c0c690169eb19779fb7f76d610766dfefef78f708600d1bc4",
+  "target_id": "proposition"
+}
